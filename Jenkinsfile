@@ -24,14 +24,16 @@ pipeline {
         }
 
         stage('Static Analysis') {
-            steps {
-                sh '''
-                    apt-get update
-                    apt-get install -y shellcheck
-                    shellcheck count_files.sh
-                '''
+            agent {
+                docker {
+                image 'koalaman/shellcheck-alpine:stable'
+                args '-u root'
             }
         }
+        steps {
+            sh 'shellcheck count_files.sh'
+        }
+   }
 
         stage('Build Packages') {
             parallel {
@@ -99,7 +101,7 @@ pipeline {
             echo 'Build failed!'
         }
         always {
-            cleanWs()
+            deleteDir()
         }
     }
 }
