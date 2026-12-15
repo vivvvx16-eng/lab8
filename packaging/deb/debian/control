@@ -1,0 +1,12 @@
+Source: count-files
+Section: utils
+Priority: optional
+Maintainer: Student <student@example.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: count-files
+Architecture: all
+Depends: ${misc:Depends}
+Description: Script for counting files in a directory
+ A simple Bash script that counts files in a directory.
