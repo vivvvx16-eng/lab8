@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -50,10 +49,7 @@ pipeline {
                         sh '''
                             dnf install -y rpm-build rpmdevtools
                             rpmdev-setuptree
-                            mkdir -p ~/rpmbuild/SOURCES/count-files-1.0
-                            cp count_files.sh ~/rpmbuild/SOURCES/count-files-1.0/
-                            cd ~/rpmbuild/SOURCES
-                            tar czf count-files-1.0.tar.gz count-files-1.0
+                            cp count-files-1.0.tar.gz ~/rpmbuild/SOURCES/
                             cp ${WORKSPACE}/packaging/rpm/count-files.spec ~/rpmbuild/SPECS/
                             rpmbuild -ba ~/rpmbuild/SPECS/count-files.spec
                             cp ~/rpmbuild/RPMS/noarch/*.rpm ${WORKSPACE}/

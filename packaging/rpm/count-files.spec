@@ -4,11 +4,14 @@ Release:        1
 Summary:        Script for counting files in a directory
 License:        MIT
 BuildArch:      noarch
+Source0:        count-files-1.0.tar.gz
 
 %description
 A simple Bash script that counts files in a directory.
 
 %prep
+
+%setup -q
 
 %build
 
