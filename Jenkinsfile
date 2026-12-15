@@ -26,14 +26,15 @@ pipeline {
         stage('Static Analysis') {
             agent {
                 docker {
-                image 'koalaman/shellcheck-alpine:stable'
-                args '-u root'
+                    image 'koalaman/shellcheck-alpine:stable'
+                    label 'built-in'
+                    args '-u root'
+                }
+            }
+            steps {
+                sh 'shellcheck count_files.sh'
             }
         }
-        steps {
-            sh 'shellcheck count_files.sh'
-        }
-   }
 
         stage('Build Packages') {
             parallel {
@@ -41,6 +42,7 @@ pipeline {
                     agent {
                         docker {
                             image 'fedora:latest'
+                            label 'built-in'
                             args '-u root'
                         }
                     }
@@ -63,6 +65,7 @@ pipeline {
                     agent {
                         docker {
                             image 'ubuntu:latest'
+                            label 'built-in'
                             args '-u root'
                         }
                     }
@@ -105,3 +108,5 @@ pipeline {
         }
     }
 }
+   
+                
